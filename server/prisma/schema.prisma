@@ -1,0 +1,20 @@
+// prisma/schema.prisma (MongoDB)
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL") // e.g. "mongodb+srv://user:pass@cluster/dbname"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Book {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  title            String
+  author           String
+  genre            String
+  publication_year Int
+  price            Float
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+}
